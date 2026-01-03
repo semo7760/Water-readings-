@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <meta name="theme-color" content="#2a5298">
+    <title>نظام قراءات المياه</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icons/icon-192x192.png">
+    <style>
+        body { font-family: sans-serif; margin: 0; background: #f0f8ff; }
+        header { background: #2a5298; color: white; padding: 20px; text-align: center; }
+        .container { padding: 20px; max-width: 600px; margin: auto; }
+        button { width: 100%; padding: 15px; margin: 10px 0; border: none; border-radius: 8px; background: #2a5298; color: white; font-size: 16px; }
+        @media (display-mode: standalone) { header { padding-top: 40px; } }
+    </style>
+</head>
+<body>
+    <header><h1>نظام قراءات المياه</h1></header>
+    <div class="container">
+        <button onclick="alert('سيتم فتح صفحة العميل')">إضافة عميل جديد</button>
+        <button onclick="alert('سيتم فتح صفحة القراءات')">إدخال قراءة جديدة</button>
+    </div>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./service-worker.js');
+            });
+        }
+    </script>
+</body>
+</html>
